@@ -18,6 +18,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   const isLoginPage = pathname === '/login';
 
   useEffect(() => {
+    document.getElementById('initial-loading-shell')?.remove();
     window.scrollTo(0, 0);
   }, [pathname]);
 
