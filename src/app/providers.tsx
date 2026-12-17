@@ -10,6 +10,7 @@ import Header from '@/components/layout/Header';
 import { usePathname } from 'next/navigation';
 
 import { useEffect } from 'react';
+import { PageSkeleton } from '@/components/ui/Skeleton';
 
 function AppShell({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -23,20 +24,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="app-layout">
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '100dvh',
-        }}>
-          <div className="animate-spin" style={{
-            width: 32,
-            height: 32,
-            border: '3px solid var(--border-primary)',
-            borderTopColor: 'var(--accent-primary)',
-            borderRadius: '50%',
-          }} />
-        </div>
+        <PageSkeleton />
       </div>
     );
   }

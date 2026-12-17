@@ -5,6 +5,7 @@ import { FileText, Plus, Trash2, Calendar, ShieldCheck } from 'lucide-react';
 import { getDB, type LocalDocument } from '@/lib/db';
 import { deleteRecord } from '@/lib/sync';
 import styles from './documents.module.css';
+import { Skeleton } from '@/components/ui/Skeleton';
 
 export default function DocumentsPage() {
   const db = getDB();
@@ -14,11 +15,17 @@ export default function DocumentsPage() {
   const [expiryDate, setExpiryDate] = useState('');
   const [notes, setNotes] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function loadData() {
-      const list = await db.documents.toArray();
-      setDocuments(list);
+      setIsLoading(true);
+      try {
+        const list = await db.documents.toArray();
+        setDocuments(list);
+      } finally {
+        setIsLoading(false);
+      }
     }
     loadData();
   }, [refreshKey]);
@@ -136,7 +143,13 @@ export default function DocumentsPage() {
       {/* List */}
       <h3 className={styles.sectionHeader}>Stored Documents</h3>
       <div className={styles.documentsList}>
-        {documents.length === 0 ? (
+        {isLoading ? (
+          <div style={{ display: 'grid', gap: 12 }} aria-busy="true">
+            <Skeleton height="84px" borderRadius="var(--radius-xl)" />
+            <Skeleton height="84px" borderRadius="var(--radius-xl)" />
+            <Skeleton height="84px" borderRadius="var(--radius-xl)" />
+          </div>
+        ) : documents.length === 0 ? (
           <p className={styles.emptyState}>Your secure Document Vault is empty.</p>
         ) : (
           documents.map(doc => (

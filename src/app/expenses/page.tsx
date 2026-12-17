@@ -85,7 +85,12 @@ export default function ExpensesPage() {
       const cars = await db.vehicles.toArray();
       setVehicles(cars);
       if (cars.length > 0 && !selectedVehicleId) {
-        setSelectedVehicleId(cars[0].id);
+        // Account preference: keep the vehicle ending in 6903 at the top of
+        // the Petrol/Fuel selector and use it as the default selection.
+        const preferredVehicle = cars.find((vehicle) =>
+          vehicle.registration_number.replace(/[^a-zA-Z0-9]/g, '').endsWith('6903')
+        );
+        setSelectedVehicleId((preferredVehicle || cars[0]).id);
       }
       const pLogs = await db.petrolExpenses.toArray();
       const allExps = await db.expenses.toArray();
@@ -605,9 +610,15 @@ export default function ExpensesPage() {
                     onChange={(e) => setSelectedVehicleId(e.target.value)}
                     className={styles.input}
                   >
-                    {vehicles.map(v => (
+                    {[...vehicles]
+                      .sort((a, b) => {
+                        const aPreferred = a.registration_number.replace(/[^a-zA-Z0-9]/g, '').endsWith('6903');
+                        const bPreferred = b.registration_number.replace(/[^a-zA-Z0-9]/g, '').endsWith('6903');
+                        return Number(bPreferred) - Number(aPreferred);
+                      })
+                      .map(v => (
                       <option key={v.id} value={v.id}>{v.name} ({v.registration_number})</option>
-                    ))}
+                      ))}
                   </select>
                 </div>
                 <div className={styles.formGroup}>
