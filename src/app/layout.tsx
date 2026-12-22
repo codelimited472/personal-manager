@@ -45,6 +45,7 @@ export default function RootLayout({
             background: #07070d; color: #f7f7fb; padding: 24px 16px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
           }
+          html[data-app-ready] #initial-loading-shell { display: none; }
           .initial-loading-inner { width: min(100%, 480px); margin: 0 auto; }
           .initial-loading-top { display: flex; gap: 12px; align-items: center; margin: 8px 0 28px; }
           .initial-loading-logo { width: 40px; height: 40px; border-radius: 14px; background: #19182b; }

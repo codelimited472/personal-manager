@@ -18,7 +18,13 @@ function AppShell({ children }: { children: React.ReactNode }) {
   const isLoginPage = pathname === '/login';
 
   useEffect(() => {
-    document.getElementById('initial-loading-shell')?.remove();
+    // Hide (never remove) the static startup shell. It is rendered by React in
+    // the root layout, so deleting it from the DOM breaks React's reconciliation
+    // and crashes every client-side navigation with "This page couldn't load".
+    document.documentElement.setAttribute('data-app-ready', 'true');
+  }, []);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
